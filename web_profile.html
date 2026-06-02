@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌐 MetciRusbot - Web Profil</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Poppins:wght@500;600&amp;display=swap');
+        
+        :root {
+            --primary: #0ea5e9;
+        }
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .font-display {
+            font-family: 'Poppins', 'Inter', system_ui, sans-serif;
+            font-weight: 600;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+        }
+
+        .dark .glass {
+            background: rgba(15, 23, 42, 0.95);
+        }
+
+        .profile-card {
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .profile-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .section-header {
+            font-size: 0.75rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            font-weight: 600;
+            color: #64748b;
+        }
+
+        .data-row {
+            transition: background-color 0.2s ease;
+        }
+
+        .data-row:hover {
+            background-color: #f8fafc;
+        }
+
+        .dark .data-row:hover {
+            background-color: #1e2937;
+        }
+
+        .metric {
+            transition: all 0.3s ease;
+        }
+
+        .stat-value {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .bot-brand {
+            background: linear-gradient(135deg, #0ea5e9, #0284c8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-200">
+    <div class="min-h-screen flex items-center justify-center p-4">
+        <div class="w-full max-w-md">
+            
+            <!-- Header -->
+            <div class="flex items-center justify-between mb-6 px-1">
+                <div class="flex items-center gap-x-3">
+                    <div class="w-11 h-11 bg-sky-500 rounded-2xl flex items-center justify-center shadow-lg shadow-sky-500/30">
+                        <i class="fa-solid fa-robot text-white text-3xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-display text-3xl tracking-tighter">MetciRusbot</h1>
+                        <p class="text-sky-400 text-sm -mt-1">v26 • Profesyonel Sorgu</p>
+                    </div>
+                </div>
+                <div class="px-3 py-1.5 bg-slate-900 rounded-3xl text-xs flex items-center gap-x-1.5 border border-slate-800">
+                    <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+                    <span class="text-emerald-400 font-medium text-xs">CANLI</span>
+                </div>
+            </div>
+
+            <!-- Profile Card -->
+            <div id="profile-card" 
+                 class="glass dark:bg-slate-900 border border-slate-700 rounded-3xl p-6 shadow-2xl profile-card">
+                
+                <!-- Platform Badge -->
+                <div class="flex justify-between items-start mb-5">
+                    <div id="platform-badge" 
+                         class="inline-flex items-center gap-x-2 px-4 h-8 rounded-2xl text-sm font-semibold">
+                        <!-- JS ile doldurulacak -->
+                    </div>
+                    
+                    <div class="text-right">
+                        <div class="text-[10px] text-slate-500">SON GÜNCELLEME</div>
+                        <div id="timestamp" class="text-xs font-mono text-slate-400"></div>
+                    </div>
+                </div>
+
+                <!-- Main Info -->
+                <div class="flex items-center gap-x-4 mb-6">
+                    <div id="avatar" 
+                         class="w-16 h-16 rounded-2xl flex-shrink-0 flex items-center justify-center text-3xl font-bold shadow-inner border border-slate-700">
+                        <!-- JS ile doldurulacak -->
+                    </div>
+                    
+                    <div class="flex-1 min-w-0">
+                        <div id="main-id" 
+                             class="font-mono text-2xl font-semibold tracking-tighter text-white break-all"></div>
+                        <div id="main-name" 
+                             class="text-slate-400 text-sm mt-0.5 truncate"></div>
+                    </div>
+                </div>
+
+                <!-- Stats -->
+                <div class="grid grid-cols-3 gap-3 mb-6">
+                    <div class="bg-slate-800/70 border border-slate-700 rounded-2xl p-3 text-center">
+                        <div class="section-header mb-1">Beğeni</div>
+                        <div id="likes-count" class="text-3xl font-semibold text-emerald-400 stat-value">0</div>
+                    </div>
+                    <div class="bg-slate-800/70 border border-slate-700 rounded-2xl p-3 text-center">
+                        <div class="section-header mb-1">Arama</div>
+                        <div id="search-count" class="text-3xl font-semibold text-amber-400 stat-value">—</div>
+                    </div>
+                    <div class="bg-slate-800/70 border border-slate-700 rounded-2xl p-3 text-center">
+                        <div class="section-header mb-1">Platform</div>
+                        <div id="platform-short" class="text-xl font-bold text-sky-400"></div>
+                    </div>
+                </div>
+
+                <!-- Details Section -->
+                <div class="space-y-1 mb-6">
+                    <div class="section-header px-1 mb-2">Kayıtlı Bilgiler</div>
+                    
+                    <div class="data-row flex items-center justify-between px-3 py-3 rounded-2xl border border-slate-700 bg-slate-900/60">
+                        <div class="flex items-center gap-x-3">
+                            <i class="fa-solid fa-phone text-emerald-400 w-4"></i>
+                            <span class="text-sm text-slate-300">Telefon</span>
+                        </div>
+                        <div id="phone-value" class="font-mono text-sm text-white">—</div>
+                    </div>
+                    
+                    <div class="data-row flex items-center justify-between px-3 py-3 rounded-2xl border border-slate-700 bg-slate-900/60">
+                        <div class="flex items-center gap-x-3">
+                            <i class="fa-solid fa-user text-sky-400 w-4"></i>
+                            <span class="text-sm text-slate-300">Kullanıcı Adı</span>
+                        </div>
+                        <div id="username-value" class="font-mono text-sm text-white truncate max-w-[140px]">—</div>
+                    </div>
+                    
+                    <div class="data-row flex items-center justify-between px-3 py-3 rounded-2xl border border-slate-700 bg-slate-900/60">
+                        <div class="flex items-center gap-x-3">
+                            <i class="fa-solid fa-calendar text-amber-400 w-4"></i>
+                            <span class="text-sm text-slate-300">Kayıt Tarihi</span>
+                        </div>
+                        <div id="date-value" class="font-mono text-sm text-white">—</div>
+                    </div>
+                </div>
+
+                <!-- Extra Info -->
+                <div id="extra-section" class="hidden mb-6">
+                    <div class="section-header px-1 mb-2">Ek Bilgiler</div>
+                    <div id="extra-content"
+                         class="text-sm text-slate-300 bg-slate-900 border border-slate-700 rounded-2xl p-4 leading-relaxed">
+                    </div>
+                </div>
+
+                <!-- Footer Actions -->
+                <div class="flex flex-col gap-y-2.5">
+                    <a href="https://t.me/dehsetmis" target="_blank"
+                       class="flex items-center justify-center gap-x-2 bg-white hover:bg-slate-100 active:bg-slate-200 transition-colors text-slate-900 font-semibold py-3.5 rounded-2xl text-sm">
+                        <i class="fa-brands fa-telegram text-lg"></i>
+                        <span>Telegram'da Mesaj Gönder</span>
+                    </a>
+                    
+                    <button onclick="copyProfileLink()"
+                            class="flex items-center justify-center gap-x-2 border border-slate-700 hover:bg-slate-800 active:bg-slate-700 transition-colors text-slate-300 font-medium py-3 rounded-2xl text-sm">
+                        <i class="fa-solid fa-link"></i>
+                        <span>Profil Linkini Kopyala</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Disclaimer -->
+            <div class="mt-5 px-2 text-center">
+                <p class="text-[10px] text-slate-500 leading-tight">
+                    Bu sayfa URL parametreleriyle dinamik olarak çalışır.<br>
+                    Gerçek zamanlı veritabanı verisi için bot sunucusu ile entegrasyon yapılabilir.
+                </p>
+                <div class="mt-3 flex justify-center">
+                    <div class="text-[10px] px-3 py-1 bg-slate-900 border border-slate-800 rounded-3xl text-slate-500 flex items-center gap-x-1.5">
+                        <i class="fa-solid fa-shield-halved text-emerald-500"></i>
+                        <span class="font-medium">Güvenli Görüntüleme</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tailwind script
+        function initializeTailwind() {
+            document.documentElement.classList.add('dark');
+        }
+
+        function getQueryParams() {
+            const params = new URLSearchParams(window.location.search);
+            return {
+                uid: params.get('uid') || 'Bilinmiyor',
+                platform: params.get('platform') || 'tg',
+                likes: parseInt(params.get('likes')) || 0
+            };
+        }
+
+        function formatTimestamp() {
+            const now = new Date();
+            return now.toLocaleDateString('tr-TR', { 
+                day: '2-digit', 
+                month: '2-digit', 
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        function updateProfile(params) {
+            const { uid, platform, likes } = params;
+
+            // Platform badge
+            const badge = document.getElementById('platform-badge');
+            const avatar = document.getElementById('avatar');
+            const platformShort = document.getElementById('platform-short');
+
+            if (platform === 'ig') {
+                badge.innerHTML = `
+                    <i class="fa-brands fa-instagram text-pink-400"></i>
+                    <span class="font-semibold text-pink-400">Instagram</span>
+                `;
+                badge.className = `inline-flex items-center gap-x-2 px-4 h-8 rounded-2xl text-sm font-semibold bg-pink-500/10 border border-pink-500/30 text-pink-400`;
+                
+                avatar.innerHTML = `<i class="fa-brands fa-instagram text-4xl text-pink-400"></i>`;
+                avatar.className = `w-16 h-16 rounded-2xl flex-shrink-0 flex items-center justify-center text-3xl font-bold shadow-inner border border-pink-500/30 bg-pink-500/10`;
+                
+                platformShort.textContent = 'IG';
+                platformShort.className = 'text-xl font-bold text-pink-400';
+            } else {
+                badge.innerHTML = `
+                    <i class="fa-brands fa-telegram text-sky-400"></i>
+                    <span class="font-semibold text-sky-400">Telegram</span>
+                `;
+                badge.className = `inline-flex items-center gap-x-2 px-4 h-8 rounded-2xl text-sm font-semibold bg-sky-500/10 border border-sky-500/30 text-sky-400`;
+                
+                avatar.innerHTML = `<i class="fa-solid fa-user text-4xl text-sky-400"></i>`;
+                avatar.className = `w-16 h-16 rounded-2xl flex-shrink-0 flex items-center justify-center text-3xl font-bold shadow-inner border border-sky-500/30 bg-sky-500/10`;
+                
+                platformShort.textContent = 'TG';
+                platformShort.className = 'text-xl font-bold text-sky-400';
+            }
+
+            // Main ID
+            document.getElementById('main-id').textContent = uid;
+            
+            // Likes
+            document.getElementById('likes-count').textContent = likes.toLocaleString('tr-TR');
+
+            // Timestamp
+            document.getElementById('timestamp').textContent = formatTimestamp();
+
+            // Demo veriler (gerçek uygulamada bot'tan daha fazla parametre gönderilebilir)
+            document.getElementById('main-name').textContent = platform === 'ig' ? 
+                (uid.startsWith('@') ? uid : '@' + uid) : 'Kayıtlı Kullanıcı';
+
+            document.getElementById('phone-value').textContent = 
+                (uid.length > 10 && /^\d+$/.test(uid)) ? uid : 'Kayıtlı değil';
+
+            document.getElementById('username-value').textContent = 
+                uid.startsWith('@') ? uid : (platform === 'ig' ? '@' + uid : uid);
+
+            document.getElementById('date-value').textContent = formatTimestamp().split(' ')[0];
+
+            // Arama sayısı (demo)
+            const searchEl = document.getElementById('search-count');
+            searchEl.textContent = Math.floor(Math.random() * 120) + 8;
+
+            // Extra section (demo)
+            const extraSection = document.getElementById('extra-section');
+            const extraContent = document.getElementById('extra-content');
+            
+            if (platform === 'ig') {
+                extraSection.classList.remove('hidden');
+                extraContent.innerHTML = `
+                    Bu profil Instagram üzerinden sorgulanmıştır.<br>
+                    <span class="text-pink-400">Takipçi sayısı</span> ve biyografi bilgileri bot üzerinden de görüntülenebilir.
+                `;
+            } else if (uid.length >= 8) {
+                extraSection.classList.remove('hidden');
+                extraContent.innerHTML = `
+                    Bu kimlik numarası sistemde kayıtlıdır.<br>
+                    Detaylı geçmiş ve iletişim bilgileri için Telegram botunu kullanabilirsiniz.
+                `;
+            } else {
+                extraSection.classList.add('hidden');
+            }
+        }
+
+        function copyProfileLink() {
+            const url = window.location.href;
+            navigator.clipboard.writeText(url).then(() => {
+                const originalText = event.currentTarget ? event.currentTarget.innerHTML : '';
+                
+                const btns = document.querySelectorAll('button');
+                btns.forEach(btn => {
+                    if (btn.innerText.includes('Kopyala')) {
+                        const orig = btn.innerHTML;
+                        btn.innerHTML = `<i class="fa-solid fa-check"></i> <span>Kopyalandı!</span>`;
+                        btn.style.borderColor = '#4ade80';
+                        
+                        setTimeout(() => {
+                            btn.innerHTML = orig;
+                            btn.style.borderColor = '';
+                        }, 2200);
+                    }
+                });
+            }).catch(() => {
+                // Fallback
+                prompt('Profil linkini kopyala:', url);
+            });
+        }
+
+        function initialize() {
+            initializeTailwind();
+            
+            const params = getQueryParams();
+            updateProfile(params);
+
+            // Keyboard shortcut info
+            console.log('%c[MetciRusbot] Web profil sayfası yüklendi. URL parametreleri ile dinamik içerik gösteriliyor.', 'color:#64748b');
+        }
+
+        // Boot
+        window.onload = initialize;
+    </script>
+</body>
+</html>
