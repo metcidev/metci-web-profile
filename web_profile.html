@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🌐 MetciRusbot - Web Profil</title>
+    <title>🌐 MetciDbbot - Web Profil</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
@@ -87,8 +87,8 @@
                         <i class="fa-solid fa-robot text-white text-3xl"></i>
                     </div>
                     <div>
-                        <h1 class="font-display text-3xl tracking-tighter">MetciRusbot</h1>
-                        <p class="text-sky-400 text-sm -mt-1">v26 • Profesyonel Sorgu</p>
+                        <h1 class="font-display text-3xl tracking-tighter">MetciDbbot</h1>
+                        <p class="text-sky-400 text-sm -mt-1">⚠️ • 🧊 Sorgu</p>
                     </div>
                 </div>
                 <div class="px-3 py-1.5 bg-slate-900 rounded-3xl text-xs flex items-center gap-x-1.5 border border-slate-800">
@@ -225,7 +225,9 @@
             return {
                 uid: params.get('uid') || 'Bilinmiyor',
                 platform: params.get('platform') || 'tg',
-                likes: parseInt(params.get('likes')) || 0
+                likes: parseInt(params.get('likes')) || 0,
+                count: parseInt(params.get('count')) || 0,
+                phone: params.get('phone') || null
             };
         }
 
@@ -241,7 +243,7 @@
         }
 
         function updateProfile(params) {
-            const { uid, platform, likes } = params;
+            const { uid, platform, likes, count, phone } = params;
 
             // Platform badge
             const badge = document.getElementById('platform-badge');
@@ -288,16 +290,16 @@
                 (uid.startsWith('@') ? uid : '@' + uid) : 'Kayıtlı Kullanıcı';
 
             document.getElementById('phone-value').textContent = 
-                (uid.length > 10 && /^\d+$/.test(uid)) ? uid : 'Kayıtlı değil';
+                phone ? phone : ((uid.length > 10 && /^\d+$/.test(uid)) ? uid : 'Kayıtlı değil');
 
             document.getElementById('username-value').textContent = 
                 uid.startsWith('@') ? uid : (platform === 'ig' ? '@' + uid : uid);
 
             document.getElementById('date-value').textContent = formatTimestamp().split(' ')[0];
 
-            // Arama sayısı (demo)
+            // Arama sayısı (bot'tan gelen gerçek değer)
             const searchEl = document.getElementById('search-count');
-            searchEl.textContent = Math.floor(Math.random() * 120) + 8;
+            searchEl.textContent = count.toLocaleString('tr-TR');
 
             // Extra section (demo)
             const extraSection = document.getElementById('extra-section');
@@ -351,7 +353,7 @@
             updateProfile(params);
 
             // Keyboard shortcut info
-            console.log('%c[MetciRusbot] Web profil sayfası yüklendi. URL parametreleri ile dinamik içerik gösteriliyor.', 'color:#64748b');
+            console.log('%c[MetciDbbot] Web profil sayfası yüklendi. URL parametreleri ile dinamik içerik gösteriliyor.', 'color:#64748b');
         }
 
         // Boot
